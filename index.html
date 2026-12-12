@@ -195,7 +195,7 @@
       <li>The <b>founder</b> decides</li>
     </ul>
     <div class="actions">
-      <a class="btn gold" id="try" href="APP_URL" target="_blank" rel="noopener">Try VentureMind →</a>
+      <a class="btn gold" id="try" href="https://venturemind.streamlit.app/" target="_blank" rel="noopener">Try VentureMind →</a>
       <a class="btn ghost" href="#how">How it works</a>
     </div>
     </div>
@@ -230,7 +230,7 @@
     </div></div>
     <span class="plaque">VentureMind, 2026 · Python and AI on sand</span>
     <p class="note">If the app says it has gone to sleep, click the button to wake it (about 30 seconds): free hosting
-      pauses apps nobody has used for a while. Prefer a full window? <a id="try2" href="APP_URL" target="_blank" rel="noopener">Open the app in a new tab</a>.</p>
+      pauses apps nobody has used for a while. Prefer a full window? <a id="try2" href="https://venturemind.streamlit.app/" target="_blank" rel="noopener">Open the app in a new tab</a>.</p>
   </div>
 </section>
 
@@ -272,7 +272,7 @@
 
 <script>
   // The only place the app link lives. Replaced when the Streamlit app is deployed.
-  const APP = "APP_URL";
+  const APP = "https://venturemind.streamlit.app/";
   const ready = APP.startsWith("https://");
   for (const id of ["try", "try2"]) document.getElementById(id).href = ready ? APP : "#app";
   if (ready) {

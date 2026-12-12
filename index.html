@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VentureMind</title>
+<meta name="description" content="VentureMind stress-tests startup business plans: AI reads and explains, Python calculates, the founder decides. HETIC AI Agents for Founders Challenge 2026.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d3fbf'/><path d='M7 12c0-4 4-6 9-6s9 2 9 6c0 5-2 6-2 11 0 2-2 2-2 0 0-4 0-5-5-5-5 0-9-1-9-6z' fill='%23f3d58a'/><path d='M16 12l3-3M16 12l-2 3' stroke='%231d3fbf' stroke-width='1.6' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4ead3; --surface: #fffaf0; --text: #13205c; --muted: #4a5584;
+    --royal: #1d3fbf; --royal-deep: #0a1a63; --gold: #9a6c14; --gold-soft: #f3d58a;
+    --line: rgba(19, 32, 92, .16); --on-royal: #fbf3de;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #060f3d; --surface: #0e1a5a; --text: #f6ecd2; --muted: #b8c0e6;
+      --royal: #8ea6ff; --gold: #e9b949; --line: rgba(246, 236, 210, .14);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #060f3d; --surface: #0e1a5a; --text: #f6ecd2; --muted: #b8c0e6;
+    --royal: #8ea6ff; --gold: #e9b949; --line: rgba(246, 236, 210, .14);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
+  a { color: var(--royal); }
+
+  /* ---------- hero: the dream desert ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: var(--on-royal);
+    min-height: max(100svh, 640px); background: #0a1a63;
+  }
+  .hero .painting { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .hero::before { /* keeps the title readable over the open blue sky */
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 55% 38% at 22% 14%, rgba(5, 13, 58, .55), rgba(5, 13, 58, 0) 100%),
+                linear-gradient(0deg, rgba(5, 13, 58, .88) 0%, rgba(5, 13, 58, .55) 26%, rgba(5, 13, 58, 0) 46%);
+  }
+  /* poster layout: title in the open sky, words and buttons on the dark sand */
+  .hero .text { position: relative; z-index: 2; min-height: inherit; display: flex; flex-direction: column;
+                justify-content: space-between; padding-top: clamp(40px, 8vh, 88px); padding-bottom: clamp(32px, 6vh, 64px); }
+  .hero .text .bottom { max-width: 560px; }
+  .eyebrow { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
+  .hero h1 {
+    font-size: clamp(58px, 11vw, 124px); line-height: .95; margin: 14px 0 18px; font-style: italic;
+    letter-spacing: -.01em; text-shadow: 0 8px 40px rgba(5, 13, 58, .6);
+  }
+  .hero h1 .melt { display: inline-block; transform-origin: top left; animation: melt 9s ease-in-out infinite; }
+  .hero .lead { font-size: clamp(17px, 2vw, 19px); color: #e8ecfc; margin: 0 0 22px; text-shadow: 0 2px 12px rgba(5, 13, 58, .7); }
+  .motto { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+  .motto li {
+    padding: 6px 14px; border-radius: 999px; font-size: 14px;
+    background: rgba(251, 243, 222, .08); border: 1px solid rgba(243, 213, 138, .35); backdrop-filter: blur(4px);
+  }
+  .motto b { color: var(--gold-soft); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn.gold { background: linear-gradient(135deg, #f7dc8f, #d9a53c); color: #0a1a63; box-shadow: 0 10px 30px rgba(217, 165, 60, .35); }
+  .btn.gold:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(217, 165, 60, .5); }
+  .btn.ghost { color: var(--on-royal); border: 1px solid rgba(251, 243, 222, .45); }
+  .btn.ghost:hover { background: rgba(251, 243, 222, .1); }
+
+  /* ---------- sections ---------- */
+  section { padding: 88px 0 72px; position: relative; }
+  .kicker { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 22px; margin: 0; }
+  h2 { font-size: clamp(36px, 5.5vw, 54px); line-height: 1.05; margin: 4px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 40px; max-width: 640px; }
+
+  /* melting cards: a dripping lower edge */
+  .melt-card { position: relative; background: var(--surface); border-radius: 18px 18px 6px 6px; padding: 22px 22px 18px; margin-bottom: 26px; box-shadow: 0 18px 40px -24px rgba(10, 26, 99, .45); }
+  .melt-card::after {
+    content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 26px; background: var(--surface);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M0 0h300v4c-10 0-12 3-14 8s-6 6-8 0-4-8-20-8-18 2-22 10-4 14-9 14-6-8-7-14-6-10-26-10-26 4-30 6-6 3-10 0-12-6-40-6-30 3-33 9-2 9-7 9-6-4-8-9-8-9-30-9H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M0 0h300v4c-10 0-12 3-14 8s-6 6-8 0-4-8-20-8-18 2-22 10-4 14-9 14-6-8-7-14-6-10-26-10-26 4-30 6-6 3-10 0-12-6-40-6-30 3-33 9-2 9-7 9-6-4-8-9-8-9-30-9H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .melt-card:nth-child(even)::after { transform: scaleX(-1); }
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px 20px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+  .numeral { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1; color: var(--gold); }
+  .steps h3 { font-size: 26px; margin: 6px 0 4px; line-height: 1.1; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-top: 12px; }
+  .tag.ai { background: rgba(29, 63, 191, .12); color: var(--royal); }
+  .tag.py { background: rgba(184, 132, 31, .16); color: var(--gold); }
+  .tag.human { color: var(--text); border: 1px solid var(--line); }
+
+  /* the canvas: a gilded frame around the live app */
+  .canvas-band { background: linear-gradient(180deg, #0a1a63, #1d3fbf); color: var(--on-royal); }
+  .canvas-band .sub { color: #c9d3f7; }
+  .canvas-band .kicker { color: var(--gold-soft); }
+  .frame {
+    padding: 14px; border-radius: 6px;
+    background: linear-gradient(135deg, #f7dc8f, #b8841f 30%, #f3d58a 55%, #8a5f12 80%, #e9c46a);
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .35);
+  }
+  .frame-inner { background: #fffaf0; border-radius: 2px; box-shadow: inset 0 0 0 3px #6b4a10; overflow: hidden; }
+  .frame-inner iframe { display: block; width: 100%; height: 820px; border: 0; }
+  .frame-inner .soon { padding: 56px 24px; text-align: center; color: #13205c; }
+  .frame-inner .soon h3 { font-size: 32px; margin: 0 0 6px; font-style: italic; }
+  .frame-inner .soon p { margin: 0; color: #4a5584; }
+  .plaque { display: block; width: fit-content; max-width: 100%; margin: 18px auto 0; padding: 6px 18px; border-radius: 3px; background: linear-gradient(135deg, #f3d58a, #b8841f); color: #3a2806; font-family: var(--serif); font-style: italic; font-size: 17px; text-align: center; }
+  .canvas-band .note { font-size: 14px; color: #c9d3f7; margin: 22px auto 0; text-align: center; max-width: 720px; }
+  .canvas-band .note a { color: var(--gold-soft); }
+
+  /* floating spheres for the models */
+  .grid3 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+  .orb-card { text-align: center; padding: 8px 12px; }
+  .orb { width: 92px; height: 92px; margin: 0 auto 6px; border-radius: 50%; animation: float 7s ease-in-out infinite;
+         background: radial-gradient(circle at 32% 28%, #ffffff 0 6%, #9fb4ff 18%, #1d3fbf 58%, #0a1a63 100%);
+         box-shadow: inset -10px -14px 26px rgba(5, 13, 58, .55); }
+  .orb.gold { background: radial-gradient(circle at 32% 28%, #ffffff 0 6%, #f7dc8f 20%, #c8952e 60%, #6b4a10 100%); animation-delay: -2s; }
+  .orb.pale { background: radial-gradient(circle at 32% 28%, #ffffff 0 6%, #e6ebff 22%, #8aa0f0 62%, #34489a 100%); animation-delay: -4s; }
+  .orb-shadow { width: 70px; height: 10px; margin: 8px auto 16px; border-radius: 50%; background: rgba(10, 26, 99, .28); filter: blur(3px); animation: shadow 7s ease-in-out infinite; }
+  .orb-card:nth-child(2) .orb-shadow { animation-delay: -2s; }
+  .orb-card:nth-child(3) .orb-shadow { animation-delay: -4s; }
+  .orb-card h3 { font-size: 28px; margin: 0; }
+  .orb-card .by { color: var(--gold); font-style: italic; font-family: var(--serif); font-size: 19px; }
+  .orb-card p { color: var(--muted); margin: 6px 0 0; font-size: 15.5px; }
+
+  /* team: oval portrait frames */
+  .team { display: grid; gap: 32px 20px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+  .person { text-align: center; }
+  .oval { width: 128px; height: 164px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center;
+          background: linear-gradient(160deg, #1d3fbf, #0a1a63); color: #f3d58a;
+          font-family: var(--serif); font-style: italic; font-size: 52px;
+          box-shadow: 0 0 0 6px #e9c46a, 0 0 0 8px #8a5f12, 0 18px 36px -12px rgba(10, 26, 99, .5); }
+  .person h3 { font-size: 26px; margin: 0; }
+  .person .role { color: var(--gold); font-family: var(--serif); font-style: italic; font-size: 18px; }
+  .person p { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+
+  /* horizon divider with a line of ants */
+  .horizon { height: 40px; position: relative; }
+  .horizon::before { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; border-top: 1px solid var(--line); }
+  .ants { position: absolute; top: calc(50% - 6px); left: 16px; right: 16px; height: 8px; overflow: hidden; }
+  .ants span { position: absolute; top: 2px; left: 0; width: 6px; height: 4px; border-radius: 3px; background: var(--text); opacity: .55; animation: march 40s linear infinite; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer .sig { display: block; font-family: var(--serif); font-style: italic; font-size: 36px; color: var(--text); margin-bottom: 4px; }
+
+  /* ---------- motion ---------- */
+  @keyframes melt { 0%, 100% { transform: skewX(0) scaleY(1); } 50% { transform: skewX(-4deg) scaleY(1.04); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.8); opacity: .6; } }
+  @keyframes march { from { transform: translateX(-20px); } to { transform: translateX(1100px); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 700px) {
+    .hero { min-height: 0; display: flex; flex-direction: column-reverse;
+            background: linear-gradient(180deg, #050d3a, #0a1a63 60%, #1d3fbf); }
+    .hero::before { display: none; }
+    .hero picture { display: block; }
+    .hero .painting { position: static; display: block; height: auto; aspect-ratio: 16 / 9; object-position: 60% 50%; }
+    .hero .text { min-height: 0; padding-bottom: 36px; }
+    .hero .text .top { margin-bottom: 8px; }
+  }
+  @media (max-width: 640px) {
+    .frame { padding: 8px; }
+    .frame-inner iframe { height: 640px; }
+    section { padding: 64px 0 52px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <picture>
+    <source type="image/webp" srcset="hero-960.webp 960w, hero.webp 1672w" sizes="100vw">
+    <img class="painting" src="hero.jpg" width="1672" height="941" fetchpriority="high"
+         alt="An oil painting of a dreamlike desert under a deep royal-blue sky: a gold pocket watch melts over a stone ledge, a bar chart walks on long thin legs, and a blue sphere floats above the sand.">
+  </picture>
+
+  <div class="wrap text">
+    <div class="top">
+    <div class="eyebrow">HETIC · AI Agents for Founders · 2026</div>
+    <h1><span class="melt">VentureMind</span></h1>
+    </div>
+    <div class="bottom">
+    <p class="lead">Your business plan, put through a dream. VentureMind pulls out the key numbers, builds three
+      24-month futures, runs eight risk checks and lets four AI experts question it, so you see the weak spots
+      before an investor does.</p>
+    <ul class="motto">
+      <li>The <b>AI</b> reads and explains</li>
+      <li><b>Python</b> calculates</li>
+      <li>The <b>founder</b> decides</li>
+    </ul>
+    <div class="actions">
+      <a class="btn gold" id="try" href="APP_URL" target="_blank" rel="noopener">Try VentureMind →</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">The method</p>
+    <h2>Seven steps, one rule</h2>
+    <p class="sub">The AI never does the maths, and nothing is final until the founder checks it.</p>
+    <ol class="steps">
+      <li class="melt-card"><div class="numeral">I</div><h3>Upload</h3><p>A business plan as a PDF, or paste the text.</p><span class="tag human">You</span></li>
+      <li class="melt-card"><div class="numeral">II</div><h3>Extract</h3><p>12 key numbers (price, churn, CAC, costs, cash…), each with a quote from the plan as evidence.</p><span class="tag ai">AI</span></li>
+      <li class="melt-card"><div class="numeral">III</div><h3>Check the numbers</h3><p>Confirm, correct or fill in every number. Missing ones can get a suggested estimate.</p><span class="tag human">Founder</span></li>
+      <li class="melt-card"><div class="numeral">IV</div><h3>Scenarios</h3><p>Base, upside and downside over 24 months, with runway, break-even and LTV/CAC.</p><span class="tag py">Python</span></li>
+      <li class="melt-card"><div class="numeral">V</div><h3>Risk checks</h3><p>Eight fixed rules: budget, LTV/CAC, runway, break-even, market size, margin, churn, cash.</p><span class="tag py">Python</span></li>
+      <li class="melt-card"><div class="numeral">VI</div><h3>Expert reviews</h3><p>Four agents (business, market, financial, risk) explain the results and question the founder.</p><span class="tag ai">AI</span></li>
+      <li class="melt-card"><div class="numeral">VII</div><h3>What-if &amp; report</h3><p>Change a number, recalculate everything, download the full report.</p><span class="tag human">Founder</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="app" class="canvas-band">
+  <div class="wrap">
+    <p class="kicker">The canvas</p>
+    <h2>Try it here</h2>
+    <p class="sub">Bring your own plan, or any synthetic one. A full analysis takes about a minute.</p>
+    <div class="frame"><div class="frame-inner" id="canvas">
+      <iframe id="frame" title="VentureMind app" src="about:blank" loading="lazy" allow="clipboard-write"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
+    </div></div>
+    <span class="plaque">VentureMind, 2026 · Python and AI on sand</span>
+    <p class="note">If the app says it has gone to sleep, click the button to wake it (about 30 seconds): free hosting
+      pauses apps nobody has used for a while. Prefer a full window? <a id="try2" href="APP_URL" target="_blank" rel="noopener">Open the app in a new tab</a>.</p>
+  </div>
+</section>
+
+<section id="free">
+  <div class="wrap">
+    <p class="kicker">The materials</p>
+    <h2>Free AI models only</h2>
+    <p class="sub">As the challenge requires, every model VentureMind uses is free tier or open-weight.</p>
+    <div class="grid3">
+      <div class="orb-card"><div class="orb"></div><div class="orb-shadow"></div><h3>gpt-oss-120b</h3><div class="by">Groq</div><p>Reads the plan and extracts the numbers with evidence quotes.</p></div>
+      <div class="orb-card"><div class="orb gold"></div><div class="orb-shadow"></div><h3>gpt-oss-20b</h3><div class="by">Groq</div><p>Runs the four expert agents.</p></div>
+      <div class="orb-card"><div class="orb pale"></div><div class="orb-shadow"></div><h3>Gemini Flash</h3><div class="by">Google AI Studio</div><p>Backup, only when a Groq call fails.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap horizon" aria-hidden="true"><div class="ants" id="ants"></div></div>
+
+<section id="team">
+  <div class="wrap">
+    <p class="kicker">The artists</p>
+    <h2>The team</h2>
+    <p class="sub">Four students, one shared data format.</p>
+    <div class="team">
+      <div class="person"><div class="oval">A</div><h3>Ayoub El Boukhari</h3><div class="role">Technical Lead</div><p>Data format, AI agents, pipeline, risk checks.</p></div>
+      <div class="person"><div class="oval">M</div><h3>Meryem Driouchi</h3><div class="role">Financial Intelligence</div><p>The finance engine, scenarios and KPIs.</p></div>
+      <div class="person"><div class="oval">I</div><h3>Ilyan</h3><div class="role">Backend &amp; Interface</div><p>PDF reading and the Streamlit app.</p></div>
+      <div class="person"><div class="oval">M</div><h3>Manal Ennassiri</h3><div class="role">Product Validation</div><p>Test plans, evaluation and documentation.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="sig">VentureMind</span>
+    HETIC AI Agents for Founders Challenge 2026 · All test plans are synthetic.
+  </div>
+</footer>
+
+<script>
+  // The only place the app link lives. Replaced when the Streamlit app is deployed.
+  const APP = "APP_URL";
+  const ready = APP.startsWith("https://");
+  for (const id of ["try", "try2"]) document.getElementById(id).href = ready ? APP : "#app";
+  if (ready) {
+    const url = new URL(APP);
+    url.searchParams.set("embed", "true");
+    document.getElementById("frame").src = url.toString();
+  } else {
+    document.getElementById("canvas").innerHTML =
+      '<div class="soon"><h3>The canvas is being prepared</h3><p>The live app will appear here very soon.</p></div>';
+  }
+  // a line of ants marching along the horizon
+  const ants = document.getElementById("ants");
+  for (let i = 0; i < 14; i++) {
+    const a = document.createElement("span");
+    a.style.animationDelay = (-i * 1.2 - (i % 3) * .35) + "s";
+    ants.appendChild(a);
+  }
+</script>
+</body>
+</html>
